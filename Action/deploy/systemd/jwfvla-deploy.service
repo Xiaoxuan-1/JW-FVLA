@@ -1,0 +1,22 @@
+[Unit]
+Description=JW-FVLA Swift Deploy Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data/shaomf/JW-FVLA/Action
+ExecStart=/usr/bin/bash /data/shaomf/JW-FVLA/Action/scripts/start_swift_deploy.sh
+Restart=always
+RestartSec=10
+Environment=PATH=/opt/anaconda3/bin:/opt/anaconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin
+Environment=CONDA_BIN=/opt/anaconda3/bin/conda
+Environment=JW_FVLA_ENV=JW-FVLA
+Environment=JW_FVLA_DEPLOY_HOST=127.0.0.1
+Environment=JW_FVLA_DEPLOY_PORT=8000
+Environment=JW_FVLA_SERVED_MODEL_NAME=jw-fvla-qwen3.5-9b
+Environment=JW_FVLA_DEPLOY_BACKEND=transformers
+Environment=CUDA_VISIBLE_DEVICES=0
+
+[Install]
+WantedBy=multi-user.target

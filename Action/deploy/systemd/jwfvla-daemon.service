@@ -1,0 +1,28 @@
+[Unit]
+Description=JW-FVLA Always-On Daemon
+After=network-online.target
+Wants=network-online.target
+Requires=jwfvla-deploy.service
+After=jwfvla-deploy.service
+
+[Service]
+Type=simple
+WorkingDirectory=/data/shaomf/JW-FVLA/Action
+ExecStart=/usr/bin/bash /data/shaomf/JW-FVLA/Action/scripts/run_daemon.sh
+Restart=always
+RestartSec=10
+EnvironmentFile=/etc/jwfvla/jwfvla.env
+Environment=PATH=/opt/anaconda3/bin:/opt/anaconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/bin
+Environment=CONDA_BIN=/opt/anaconda3/bin/conda
+Environment=JW_FVLA_ENV=JW-FVLA
+Environment=JW_FVLA_ACTION_LOG_DIR=/data/shaomf/JW-FVLA/Action/logs
+Environment=JW_FVLA_RUNTIME_DATA_DIR=/data/shaomf/JW-FVLA/Action/data_runtime
+Environment=JW_FVLA_DAEMON_TICK_SECONDS=30
+Environment=JW_FVLA_GOES_INTERVAL_SECONDS=60
+Environment=JW_FVLA_HMI_FRAMES_PER_REGION=30
+Environment=JW_FVLA_GOES_NEAR_C_THRESHOLD=1e-6
+Environment=JW_FVLA_GOES_RISE_RATIO=0.30
+Environment=JW_FVLA_GOES_REQUIRED_RISES=3
+
+[Install]
+WantedBy=multi-user.target

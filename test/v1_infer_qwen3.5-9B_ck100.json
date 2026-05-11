@@ -1,0 +1,22 @@
+{
+  "input_path": "/data/shaomf/JW-FVLA/test/v1_infer_qwen3.5-9B_ck100.jsonl",
+  "num_classes": 2,
+  "samples": 6149,
+  "invalid_pred_parse": 0,
+  "accuracy": 0.848918523337128,
+  "metrics": {
+    "TPR": 0.5642458100558659,
+    "TNR": 0.8665170091521326,
+    "TSS": 0.4307628192079984,
+    "Precision": 0.20717948717948717,
+    "FAR": 0.7928205128205128,
+    "F1": 0.30307576894223553,
+    "MCC": 0.27614741766815376
+  },
+  "confusion": {
+    "tp": 202,
+    "fp": 773,
+    "tn": 5018,
+    "fn": 156
+  }
+}
